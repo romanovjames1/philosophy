@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falsafa — 50 ta Test (Sambhram Universiteti)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #1f2937;
+      --border-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-border: rgba(239, 68, 68, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .stat-correct { color: var(--success); }
+    .stat-wrong { color: var(--error); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-subtle);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, .filter-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    select:hover, .filter-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .summary-card.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .summary-score {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .summary-text {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Question Cards */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Option States */
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Explanation Box */
+    .explanation {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    .explanation.is-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .explanation.is-wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+    }
+
+    .exp-header {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-header.ok { color: var(--success); }
+    .exp-header.bad { color: var(--error); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 12px 14px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .q-card {
+        padding: 18px 16px;
+      }
+      .stats-pill {
+        padding: 5px 10px;
+        font-size: 12px;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Falsafa — Nazorat Testi</span>
+        <span class="brand-sub">Sambhram Universiteti • 1-kurs, 1-semestr</span>
+      </div>
+
+      <div class="stats-pill" title="Natijalar">
+        <span id="answeredCount">0/50</span>
+        <span>•</span>
+        <span class="stat-correct" id="correctCount">✓ 0</span>
+        <span class="stat-wrong" id="wrongCount">✕ 0</span>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="themeToggle" title="Mavzuni almashtirish">🌙</button>
+        <button class="icon-btn" id="resetBtn" title="Qaytadan boshlash">↻ Qayta</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="filter-group">
+        <select id="topicSelect" aria-label="Mavzu bo'yicha saralash">
+          <option value="all">Barcha mavzular (50 ta)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Barchasi</button>
+        <button class="filter-btn" data-filter="unanswered">Ishlanmagan</button>
+        <button class="filter-btn" data-filter="wrong">Xatolar</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <div class="summary-score" id="finalScore">0%</div>
+      <p class="summary-text" id="finalDetail">Siz 50 ta savoldan 0 tasiga to‘g‘ri javob berdingiz.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" id="retryWrongBtn">Xatolarni qayta ishlash</button>
+        <button class="icon-btn" id="resetAllFromSummary">Hammasini noldan boshlash</button>
+      </div>
+    </section>
+
+    <div class="quiz-list" id="quizList"></div>
+  </main>
+
+  <script>
+    const questions = [
+      // 1. Falsafa predmeti va Sharq falsafasi
+      {
+        id: 1,
+        topic: "1. Falsafa predmeti va Sharq falsafasi",
+        q: "Falsafaning asosiy predmeti nima?",
+        options: ["Faqat savdo", "Faqat o‘simliklar", "Borliq, bilish, qadriyatlar va tafakkur", "Faqat sonlar"],
+        answer: 2,
+        explanation: "Falsafa alohida bir tor sohani emas, balki butun borliq, bilish jarayoni, qadriyatlar va inson tafakkurining umumiy qonuniyatlarini o‘rganadi."
+      },
+      {
+        id: 2,
+        topic: "1. Falsafa predmeti va Sharq falsafasi",
+        q: "Dunyoqarashning qaysi shakli oqilona va tanqidiy mushohadaga asoslanadi?",
+        options: ["Mifologik", "Kundalik odat", "Sehrli marosim", "Falsafiy"],
+        answer: 3,
+        explanation: "Mifologiya va urf-odatlar hissiyot hamda e’tiqodga tayansa, falsafiy dunyoqarash aql, mantiqiy dalil va tanqidiy tahlilga asoslanadi."
+      },
+      {
+        id: 3,
+        topic: "1. Falsafa predmeti va Sharq falsafasi",
+        q: "Fozil shahar g‘oyasi qaysi mutafakkir nomi bilan bog‘liq?",
+        options: ["Makiavelli", "Abu Nasr Forobiy", "Jon Lokk", "Nitsshe"],
+        answer: 1,
+        explanation: "Abu Nasr Forobiy o‘zining «Fozil odamlar shahri» asarida adolatli, ilmli va ma’rifatli rahbar boshqaradigan ideal jamiyat modelini yaratgan."
+      },
+      {
+        id: 4,
+        topic: "1. Falsafa predmeti va Sharq falsafasi",
+        q: "“Falsafa” so‘zining lug‘aviy ma’nosi nima?",
+        options: ["Sonlar ilmi", "Notiqlik san’ati", "Donishmandlikni sevish", "Tabiatni o‘rganish"],
+        answer: 2,
+        explanation: "Yunoncha «phileo» (sevaman) va «sophia» (donishmandlik) so‘zlaridan olingan bo‘lib, «donishmandlikni sevish» degan ma’noni bildiradi."
+      },
+      {
+        id: 5,
+        topic: "1. Falsafa predmeti va Sharq falsafasi",
+        q: "Falsafaning dunyoqarashlik funksiyasi qaysi?",
+        options: ["Kasalliklarni davolash", "Olam va inson haqida yaxlit qarash shakllantirish", "Foydani hisoblash", "Mashina yasash"],
+        answer: 1,
+        explanation: "Dunyoqarashlik funksiyasi insonga olamning tuzilishi va unda o‘zining o‘rni hamda hayot mazmuni haqida yaxlit tasavvur beradi."
+      },
+
+      // 2. G‘arb falsafasi va ontologiya
+      {
+        id: 6,
+        topic: "2. G‘arb falsafasi va ontologiya",
+        q: "Ontologiya nimani o‘rganadi?",
+        options: ["Axloq haqidagi ta’limotni", "Til haqidagi ta’limotni", "Borliq haqidagi ta’limotni", "Go‘zallik haqidagi ta’limotni"],
+        answer: 2,
+        explanation: "Yunoncha «ontos» (mavjudot, borliq) va «logos» (ta’limot) so‘zlaridan kelib chiqqan bo‘lib, borliqning mohiyati va shakllarini o‘rganadi."
+      },
+      {
+        id: 7,
+        topic: "2. G‘arb falsafasi va ontologiya",
+        q: "“Men hech narsa bilmasligimni bilaman” fikri kimga nisbat beriladi?",
+        options: ["Aristotel", "Kant", "Gegel", "Suqrot"],
+        answer: 3,
+        explanation: "Qadimgi yunon faylasufi Suqrot (Sokrat) inson bilimi cheksiz olam oldida juda oz ekanini ta’kidlab, bu mashhur iborani aytgan."
+      },
+      {
+        id: 8,
+        topic: "2. G‘arb falsafasi va ontologiya",
+        q: "G‘oyalar (eydoslar) ta’limoti muallifi kim?",
+        options: ["Marks", "Platon", "Bekon", "Demokrit"],
+        answer: 1,
+        explanation: "Platon moddiy narsalar o‘tkinchi ekanini, haqiqiy va abadiy borliq esa ko‘zga ko‘rinmas g‘oyalar (eydoslar) dunyosida mavjudligini ilgari surgan."
+      },
+      {
+        id: 9,
+        topic: "2. G‘arb falsafasi va ontologiya",
+        q: "Borliq asosi atom deb hisoblagan mutafakkir kim?",
+        options: ["Fales", "Geraklit", "Demokrit", "Platon"],
+        answer: 2,
+        explanation: "Demokrit olam bo‘linmas eng mayda zarrachalar — atomlar va bo‘shliqdan tashkil topgan, degan atomistik ta’limotni yaratgan."
+      },
+
+      // 3. Rivojlanish falsafasi
+      {
+        id: 10,
+        topic: "3. Rivojlanish falsafasi",
+        q: "Dialektika nima?",
+        options: ["Harakatsizlik haqidagi ta’limot", "Did haqidagi ta’limot", "Marosimlarni o‘rganish", "Umumiy aloqadorlik va rivojlanish haqidagi ta’limot"],
+        answer: 3,
+        explanation: "Dialektika tabiat, jamiyat va tafakkurdagi barcha narsa-hodisalarning o‘zaro bog‘liqligi hamda doimiy o‘zgarish va rivojlanishini o‘rganadi."
+      },
+      {
+        id: 11,
+        topic: "3. Rivojlanish falsafasi",
+        q: "“Bir daryoga ikki marta tushib bo‘lmaydi” fikri kimniki?",
+        options: ["Epikur", "Geraklit", "Parmenid", "Pifagor"],
+        answer: 1,
+        explanation: "Geraklit olamdagi hamma narsa tinimsiz o‘zgarishda («hamma narsa oqadi») ekanini ko‘rsatish uchun oqar daryo misolini keltirgan."
+      },
+      {
+        id: 12,
+        topic: "3. Rivojlanish falsafasi",
+        q: "Idealistik dialektikani tizimli ishlab chiqqan faylasuf kim?",
+        options: ["Demokrit", "Kont", "Bekon", "Gegel"],
+        answer: 3,
+        explanation: "Nemis faylasufi Georg Gegel dialektikaning asosiy qonunlari va kategoriyalarini mutlaq g‘oya rivoji asosida tizimli shakllantirgan."
+      },
+      {
+        id: 13,
+        topic: "3. Rivojlanish falsafasi",
+        q: "Sifat o‘zgarishlarini inkor etuvchi, dialektikaga zid qarash qaysi?",
+        options: ["Mantiq", "Evolyutsionizm", "Metafizika", "Sinergetika"],
+        answer: 2,
+        explanation: "Metafizik uslub narsalarni o‘zaro bog‘liqlikdan uzilgan, o‘zgarmas va ichki ziddiyatsiz holda ko‘radi, shu sababli dialektikaga qarama-qarshi turadi."
+      },
+
+      // 4. Bilish falsafasi
+      {
+        id: 14,
+        topic: "4. Bilish falsafasi",
+        q: "Gnoseologiya asosan nimani tadqiq etadi?",
+        options: ["Davlat tuzilishini", "Dinlarning kelib chiqishini", "Bilimning mohiyati va chegaralarini", "San’at tarixini"],
+        answer: 2,
+        explanation: "Gnoseologiya (bilish nazariyasi) inson olamni qanday bilishi, haqiqat mezonlari va bilish imkoniyatlari chegarasini o‘rganadi."
+      },
+      {
+        id: 15,
+        topic: "4. Bilish falsafasi",
+        q: "Hissiy va ratsional bilish juftligi qaysi?",
+        options: ["Ishlab chiqarish va iste’mol", "Go‘zallik va xunuklik", "E’tiqod va marosim", "Idrok va tafakkur"],
+        answer: 3,
+        explanation: "Bilish ikki bosqichdan iborat: hissiy bilish (sezgi, idrok, tasavvur) va aqliy-ratsional bilish (tafakkur: tushuncha, hukm, xulosa)."
+      },
+      {
+        id: 16,
+        topic: "4. Bilish falsafasi",
+        q: "Hissiy bilish shakli qaysi?",
+        options: ["Sezgi", "Tushuncha", "Hukm", "Xulosa"],
+        answer: 0,
+        explanation: "Sezgi — sezgi a’zolarimiz orqali predmetning alohida xususiyatlarini (rangi, ta’mi, harorati) aks ettiruvchi ilk hissiy bilish shaklidir."
+      },
+      {
+        id: 17,
+        topic: "4. Bilish falsafasi",
+        q: "Ratsional bilish shakli qaysi?",
+        options: ["Tushuncha", "Tasavvur", "Sezgi", "Idrok"],
+        answer: 0,
+        explanation: "Tushuncha — narsa va hodisalarning eng muhim umumiy belgilarini aql orqali aks ettiruvchi ratsional bilish (tafakkur) shaklidir."
+      },
+
+      // 5. Mantiq
+      {
+        id: 18,
+        topic: "5. Mantiq",
+        q: "Mantiqning asosiy vazifasi nima?",
+        options: ["Jismlarni o‘lchash", "To‘g‘ri fikrlash shakllarini o‘rganish", "Badiiy uslublarni tavsiflash", "Dinlarni tasniflash"],
+        answer: 1,
+        explanation: "Mantiq (logika) xatolardan xoli, izchil va asosli fikr yuritish shakllari hamda qonunlarini o‘rganadi."
+      },
+      {
+        id: 19,
+        topic: "5. Mantiq",
+        q: "Formal mantiq asoschisi kim?",
+        options: ["Freyd", "Aristotel", "Gegel", "Suqrot"],
+        answer: 1,
+        explanation: "Aristotel o‘zining «Organon» turkumidagi asarlarida sillogizm va tafakkur qonunlarini tizimlashtirib, formal mantiqqa asos solgan."
+      },
+      {
+        id: 20,
+        topic: "5. Mantiq",
+        q: "Tafakkur shakli qaysi?",
+        options: ["Hissiyot", "Sezgi", "Idrok", "Hukm"],
+        answer: 3,
+        explanation: "Tafakkurning uchta asosiy shakli mavjud: tushuncha, hukm va xulosa chiqarish. Sezgi va idrok esa hissiy bilishga kiradi."
+      },
+      {
+        id: 21,
+        topic: "5. Mantiq",
+        q: "Umumiylikdan xususiylikka boruvchi xulosa nima?",
+        options: ["Deduksiya", "Analogiya", "Induksiya", "Abstraksiya"],
+        answer: 0,
+        explanation: "Deduksiya umumiy qoida yoki qonundan xususiy holatga qarab xulosa chiqarish usulidir (induksiya esa aksincha, xususiydan umumiyga boradi)."
+      },
+
+      // 6. Jamiyat falsafasi
+      {
+        id: 22,
+        topic: "6. Jamiyat falsafasi",
+        q: "Jamiyat nima?",
+        options: ["Har qanday olomon", "Kishilar munosabatlari va birgalikdagi faoliyati tizimi", "Faqat tabiat", "Faqat hukumat"],
+        answer: 1,
+        explanation: "Jamiyat oddiy odamlar to‘dasi emas, balki umumiy manfaat va qoidalar asosida o‘zaro bog‘langan kishilar munosabatlari tizimidir."
+      },
+      {
+        id: 23,
+        topic: "6. Jamiyat falsafasi",
+        q: "Jamiyat moddiy hayotining asosi nima?",
+        options: ["Moda", "Ko‘ngilochar mashg‘ulot", "Afsona", "Ishlab chiqarish"],
+        answer: 3,
+        explanation: "Insonlar yashashi uchun oziq-ovqat, kiyim-kechak va boshpana zarur — bularning barchasi moddiy ne’matlar ishlab chiqarish orqali yaratiladi."
+      },
+      {
+        id: 24,
+        topic: "6. Jamiyat falsafasi",
+        q: "“Siyosatnoma” asari muallifi kim?",
+        options: ["Behbudiy", "Nizomulmulk", "Fitrat", "Forobiy"],
+        answer: 1,
+        explanation: "Saljuqiylar vaziri Nizomulmulk davlatni adolatli boshqarish qoidalari haqida mashhur «Siyosatnoma» («Siyar ul-muluk») asarini yozgan."
+      },
+      {
+        id: 25,
+        topic: "6. Jamiyat falsafasi",
+        q: "“Hukmdor” asari muallifi kim?",
+        options: ["Gobbs", "Makiavelli", "Russo", "Monteskye"],
+        answer: 1,
+        explanation: "Italiyalik mutafakkir Nikkolo Makiavelli siyosiy hokimiyatni saqlash va boshqarish san’atiga bag‘ishlangan «Hukmdor» asarini yozgan."
+      },
+
+      // 7. Tarix falsafasi, sivilizatsiya va madaniyat
+      {
+        id: 26,
+        topic: "7. Tarix falsafasi, sivilizatsiya va madaniyat",
+        q: "“Sivilizatsiyalar to‘qnashuvi” asari muallifi kim?",
+        options: ["F. Fukuyama", "E. Toffler", "A. Toynbi", "S. Xantington"],
+        answer: 3,
+        explanation: "Amerikalik siyosatshunos Semyuel Xantington sovuq urushdan keyingi nizolar mafkuraviy emas, balki madaniy-sivilizatsion farqlar sabab yuz berishini yozgan."
+      },
+      {
+        id: 27,
+        topic: "7. Tarix falsafasi, sivilizatsiya va madaniyat",
+        q: "“Uchinchi to‘lqin” asari muallifi kim?",
+        options: ["E. Toffler", "S. Xantington", "K. Yaspers", "O. Shpengler"],
+        answer: 0,
+        explanation: "Elvin Toffler insoniyat tarixini uch bosqichga bo‘lgan: agrar (1-to‘lqin), industrial (2-to‘lqin) va axborotlashgan jamiyat (3-to‘lqin)."
+      },
+      {
+        id: 28,
+        topic: "7. Tarix falsafasi, sivilizatsiya va madaniyat",
+        q: "Toynbi sivilizatsiyalar rivojini nima bilan tushuntirgan?",
+        options: ["Chaqiriq va javob", "Faqat iqlim", "Faqat irq", "Faqat tasodif"],
+        answer: 0,
+        explanation: "Arnold Toynbi nazariyasiga ko‘ra, tabiiy yoki ijtimoiy qiyinchiliklar («chaqiriq») jamiyatni ijodiy yechim topishga («javob») undaydi."
+      },
+      {
+        id: 29,
+        topic: "7. Tarix falsafasi, sivilizatsiya va madaniyat",
+        q: "Keng ma’noda madaniyat nima?",
+        options: ["Faqat odob", "Faqat teatr", "Faqat tabiat", "Inson yaratgan moddiy va ma’naviy boyliklar"],
+        answer: 3,
+        explanation: "Madaniyat tabiatda tayyor holda uchramaydigan, balki inson aqli va mehnati bilan yaratilgan barcha moddiy va ma’naviy boyliklar majmuidir."
+      },
+
+      // 8. Inson falsafasi
+      {
+        id: 30,
+        topic: "8. Inson falsafasi",
+        q: "Inson qaysi jihatlar birligi sifatida qaraladi?",
+        options: ["Faqat biologik", "Biologik, ijtimoiy va ma’naviy", "Faqat iqtisodiy", "Faqat mexanik"],
+        answer: 1,
+        explanation: "Inson bir vaqtning o‘zida ham tirik organizm (biologik), ham jamiyat a’zosi (ijtimoiy), ham ong va axloq egasi (ma’naviy) hisoblanadi."
+      },
+      {
+        id: 31,
+        topic: "8. Inson falsafasi",
+        q: "Insonning ijtimoiy ahamiyatli sifatlarini ifodalovchi tushuncha qaysi?",
+        options: ["Tana", "Organizm", "Tur", "Shaxs"],
+        answer: 3,
+        explanation: "Individ — alohida bir odam bo‘lsa, «shaxs» uning jamiyatda shakllangan ongi, mas’uliyati, dunyoqarashi va ijtimoiy sifatlarini bildiradi."
+      },
+      {
+        id: 32,
+        topic: "8. Inson falsafasi",
+        q: "Insonni “siyosiy mavjudot” deb atagan kim?",
+        options: ["Aristotel", "Kant", "Diogen", "Sartr"],
+        answer: 0,
+        explanation: "Aristotel inson tabiatan jamiyat va davlat (polis) ichida yashashga moyil ekanini ta’kidlab, uni «zoon politikon» (siyosiy mavjudot) deb atagan."
+      },
+      {
+        id: 33,
+        topic: "8. Inson falsafasi",
+        q: "“Mavjudlik mohiyatdan oldin keladi” g‘oyasi qaysi oqimga xos?",
+        options: ["Stoitsizm", "Pozitivizm", "Ekzistensializm", "Sxolastika"],
+        answer: 2,
+        explanation: "Ekzistensializm (xususan, Jan-Pol Sartr) inson avval dunyoga kelishi, keyin esa o‘z tanlovlari va harakatlari orqali o‘z mohiyatini yaratishini ta’kidlaydi."
+      },
+
+      // 9. Qadriyatlar va din falsafasi
+      {
+        id: 34,
+        topic: "9. Qadriyatlar va din falsafasi",
+        q: "Insonlar muhim deb hisoblaydigan tamoyil va ideallar tizimi qaysi?",
+        options: ["Harakat", "Idrok", "Qadriyatlar", "Substansiya"],
+        answer: 2,
+        explanation: "Qadriyatlar — inson va jamiyat uchun muhim ahamiyatga ega bo‘lgan, xulq-atvorni yo‘naltiruvchi ideal, me’yor va tamoyillardir."
+      },
+      {
+        id: 35,
+        topic: "9. Qadriyatlar va din falsafasi",
+        q: "Qadriyatlar haqidagi ta’limot nima deb ataladi?",
+        options: ["Ontologiya", "Gnoseologiya", "Aksiologiya", "Antropologiya"],
+        answer: 2,
+        explanation: "Yunoncha «axios» (qadrli, qimmatli) so‘zidan olingan aksiologiya qadriyatlarning tabiati, turlari va tizimini o‘rganuvchi falsafa bo‘limidir."
+      },
+      {
+        id: 36,
+        topic: "9. Qadriyatlar va din falsafasi",
+        q: "Ma’naviy qadriyat qaysi?",
+        options: ["Avtomobil", "Pul", "Adolat", "Bino"],
+        answer: 2,
+        explanation: "Avtomobil, pul va bino moddiy qadriyatlar bo‘lsa, adolat, ezgulik va halollik inson ruhiyati va axloqiga oid ma’naviy qadriyatlardir."
+      },
+      {
+        id: 37,
+        topic: "9. Qadriyatlar va din falsafasi",
+        q: "Xristianlikning asosiy yo‘nalishlari qaysi?",
+        options: ["Pravoslaviye, katolitsizm, protestantizm", "Xinayana va Mahayana", "Sunniylik va shialik", "Vishnuizm va shivaizm"],
+        answer: 0,
+        explanation: "Xristianlik tarixan uch yirik yo‘nalishga bo‘lingan: pravoslaviye, katolitsizm va protestantizm (qolganlari buddizm, islom va hinduizmga oid)."
+      },
+
+      // 10. Etika va estetika
+      {
+        id: 38,
+        topic: "10. Etika va estetika",
+        q: "Etika nimani o‘rganadi?",
+        options: ["Materiyaning kelib chiqishini", "Koinot tuzilishini", "Badiiy ifoda shakllarini", "Axloqiy tamoyillar va xulq-atvorni"],
+        answer: 3,
+        explanation: "Etika axloq falsafasi bo‘lib, yaxshilik va yomonlik, burch, vijdon hamda insonning axloqiy xulq-atvor me’yorlarini o‘rganadi."
+      },
+      {
+        id: 39,
+        topic: "10. Etika va estetika",
+        q: "Estetika nimani o‘rganadi?",
+        options: ["Go‘zallik va badiiy idrokni", "Iqtisodiy qonunlarni", "Tafakkur qonunlarini", "Davlat hokimiyatini"],
+        answer: 0,
+        explanation: "Estetika borliq va san’atdagi go‘zallikni, nafosatni hamda insonning ularni hissiy-badiiy idrok etish qonuniyatlarini tadqiq etadi."
+      },
+      {
+        id: 40,
+        topic: "10. Etika va estetika",
+        q: "Axloqiy kategoriya qaysi?",
+        options: ["Vijdon", "Hajm", "Talab", "Ritm"],
+        answer: 0,
+        explanation: "Vijdon — insonning o‘z xatti-harakatlarini ichki axloqiy nazorat qilishi va baholashini ifodalovchi asosiy etika kategoriyasidir."
+      },
+      {
+        id: 41,
+        topic: "10. Etika va estetika",
+        q: "Estetik kategoriya qaysi?",
+        options: ["Ulug‘vorlik", "Foyda", "Burch", "Sabab"],
+        answer: 0,
+        explanation: "Go‘zallik, xunuklik, ulug‘vorlik, tubanlik, fojia va kulgililik estetikaning asosiy kategoriyalari hisoblanadi."
+      },
+
+      // 11. Globallashuv va barqaror taraqqiyot
+      {
+        id: 42,
+        topic: "11. Globallashuv va barqaror taraqqiyot",
+        q: "Ijtimoiy jarayonlarning jahon miqyosida o‘zaro bog‘liqligi nima?",
+        options: ["An’ana", "Individuallashuv", "Globallashuv", "Yakkalanish"],
+        answer: 2,
+        explanation: "Globallashuv — iqtisodiy, siyosiy, madaniy va axborot jarayonlarining butun dunyo miqyosida o‘zaro integratsiyalashuvi va bog‘lanishidir."
+      },
+      {
+        id: 43,
+        topic: "11. Globallashuv va barqaror taraqqiyot",
+        q: "Barqaror taraqqiyot nimani anglatadi?",
+        options: [
+          "Barcha resursni hozir sarflash",
+          "Taraqqiyotni to‘xtatish",
+          "Kelajak avlodga zarar yetkazmay bugungi ehtiyojni qondirish",
+          "Har qanday yo‘l bilan o‘sish"
+        ],
+        answer: 2,
+        explanation: "Barqaror taraqqiyot hozirgi avlod ehtiyojlarini kelajak avlodlarning o‘z ehtiyojlarini qondirish imkoniyatiga zarar yetkazmagan holda ta’minlashdir."
+      },
+      {
+        id: 44,
+        topic: "11. Globallashuv va barqaror taraqqiyot",
+        q: "Global muammo qaysi?",
+        options: ["Avtobus kechikishi", "Dars jadvali", "Iqlim o‘zgarishi", "Telefon buzilishi"],
+        answer: 2,
+        explanation: "Iqlim o‘zgarishi biror shahar yoki davlatning emas, balki butun insoniyat taqdiriga daxldor bo‘lgan umumbashariy (global) muammodir."
+      },
+      {
+        id: 45,
+        topic: "11. Globallashuv va barqaror taraqqiyot",
+        q: "2015-yilda BMT nechta Barqaror rivojlanish maqsadini qabul qilgan?",
+        options: ["17", "10", "25", "8"],
+        answer: 0,
+        explanation: "2015-yil sentabr oyida BMT Bosh Assambleyasi 2030-yilgacha mo‘ljallangan 17 ta Barqaror rivojlanish maqsadini (BRM / SDG) tasdiqlagan."
+      },
+
+      // 12. Korrupsiya va unga qarshi kurash
+      {
+        id: 46,
+        topic: "12. Korrupsiya va unga qarshi kurash",
+        q: "Korrupsiya nima?",
+        options: ["Halol raqobat", "Halol davlat xizmati", "Xayriya", "Mansab mavqeidan shaxsiy manfaat yo‘lida foydalanish"],
+        answer: 3,
+        explanation: "Korrupsiya — shaxsning o‘z mansab yoki xizmat mavqeidan shaxsiy manfaat yoxud o‘zga shaxslar manfaatini ko‘zlab qonunga xilof ravishda foydalanishidir."
+      },
+      {
+        id: 47,
+        topic: "12. Korrupsiya va unga qarshi kurash",
+        q: "O‘zbekistonning “Korrupsiyaga qarshi kurashish to‘g‘risida”gi Qonuni qachon qabul qilingan?",
+        options: ["2017", "2008", "2021", "2019"],
+        answer: 0,
+        explanation: "O‘zbekiston Respublikasining «Korrupsiyaga qarshi kurashish to‘g‘risida»gi O‘RQ-419-son Qonuni 2017-yil 3-yanvarda qabul qilingan."
+      },
+      {
+        id: 48,
+        topic: "12. Korrupsiya va unga qarshi kurash",
+        q: "Korrupsiyaga qarshi kurashish tizimini takomillashtirish haqidagi PF-5729-son Farmon sanasi?",
+        options: ["1992-yil 8-dekabr", "2019-yil 27-may", "2020-yil 29-iyun", "2017-yil 3-yanvar"],
+        answer: 1,
+        explanation: "Prezidentning PF-5729-son Farmoni 2019-yil 27-mayda qabul qilingan (2020-yil 29-iyunda esa Antikorrupsiya agentligini tashkil etish farmoni chiqqan)."
+      },
+      {
+        id: 49,
+        topic: "12. Korrupsiya va unga qarshi kurash",
+        q: "Xalqaro korrupsiyaga qarshi kurash kuni qaysi sana?",
+        options: ["9-dekabr", "10-dekabr", "8-mart", "1-oktabr"],
+        answer: 0,
+        explanation: "BMT Bosh Assambleyasi qaroriga ko‘ra, har yili 9-dekabr Xalqaro korrupsiyaga qarshi kurashish kuni sifatida nishonlanadi."
+      },
+      {
+        id: 50,
+        topic: "12. Korrupsiya va unga qarshi kurash",
+        q: "BMTning Korrupsiyaga qarshi konvensiyasi qachon qabul qilingan?",
+        options: ["2003", "2010", "1991", "2015"],
+        answer: 0,
+        explanation: "BMTning Korrupsiyaga qarshi konvensiyasi 2003-yil 31-oktabrda qabul qilingan va 9-dekabrda imzolash uchun ochilgan."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "sambhram_falsafa_quiz_v1";
+    const THEME_KEY = "sambhram_falsafa_theme";
+
+    let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let currentTopic = "all";
+    let currentFilter = "all";
+
+    const quizList = document.getElementById("quizList");
+    const topicSelect = document.getElementById("topicSelect");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const correctCountEl = document.getElementById("correctCount");
+    const wrongCountEl = document.getElementById("wrongCount");
+    const progressFill = document.getElementById("progressFill");
+    const summaryCard = document.getElementById("summaryCard");
+    const finalScoreEl = document.getElementById("finalScore");
+    const finalDetailEl = document.getElementById("finalDetail");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Populate Topics
+    const uniqueTopics = [...new Set(questions.map(q => q.topic))];
+    uniqueTopics.forEach(topic => {
+      const opt = document.createElement("option");
+      opt.value = topic;
+      opt.textContent = topic;
+      topicSelect.appendChild(opt);
+    });
+
+    // Theme Setup
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY) ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      answeredCountEl.textContent = `${answered}/${total}`;
+      correctCountEl.textContent = `✓ ${correct}`;
+      wrongCountEl.textContent = `✕ ${wrong}`;
+      progressFill.style.width = `${(answered / total) * 100}%`;
+
+      if (answered === total) {
+        const pct = Math.round((correct / total) * 100);
+        finalScoreEl.textContent = `${pct}%`;
+        finalDetailEl.textContent = `Siz 50 ta savoldan ${correct} tasiga to‘g‘ri javob berdingiz (${wrong} ta xato).`;
+        summaryCard.classList.add("visible");
+      } else {
+        summaryCard.classList.remove("visible");
+      }
+    }
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+
+      const filtered = questions.filter(q => {
+        const matchTopic = currentTopic === "all" || q.topic === currentTopic;
+        const ans = userAnswers[q.id];
+        if (!matchTopic) return false;
+        if (currentFilter === "unanswered") return ans === undefined;
+        if (currentFilter === "wrong") return ans !== undefined && ans !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        quizList.innerHTML = `<div class="empty-state">Bu bo‘limda hozircha savollar yo‘q.</div>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const chosen = userAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.answer;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `q-${q.id}`;
+
+        const optionsHtml = q.options.map((optText, idx) => {
+          let cls = "option-btn";
+          if (isAnswered) {
+            if (idx === q.answer) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+            else cls += " dimmed";
+          }
+          return `
+            <button class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        let expHtml = "";
+        if (isAnswered) {
+          expHtml = `
+            <div class="explanation visible ${isCorrect ? "is-correct" : "is-wrong"}">
+              <div class="exp-header ${isCorrect ? "ok" : "bad"}">
+                ${isCorrect ? "✓ To‘g‘ri javob!" : `✕ Noto‘g‘ri. To‘g‘ri javob: ${letters[q.answer]}) ${q.options[q.answer]}`}
+              </div>
+              <div>${q.explanation}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge">${q.topic}</span>
+            <span class="q-num">#${q.id} / 50</span>
+          </div>
+          <h2 class="q-title">${q.id}. ${q.q}</h2>
+          <div class="options">${optionsHtml}</div>
+          ${expHtml}
+        `;
+
+        quizList.appendChild(card);
+      });
+    }
+
+    // Event Delegation for Answer Selection
+    quizList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".option-btn");
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.dataset.qid);
+      const idx = Number(btn.dataset.idx);
+
+      userAnswers[qid] = idx;
+      saveState();
+      updateStats();
+      renderQuiz();
+    });
+
+    // Topic Filter
+    topicSelect.addEventListener("change", (e) => {
+      currentTopic = e.target.value;
+      renderQuiz();
+    });
+
+    // Status Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    // Reset All
+    function resetAll() {
+      userAnswers = {};
+      saveState();
+      currentFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    document.getElementById("resetAllFromSummary").addEventListener("click", resetAll);
+
+    // Retry Wrong Answers Only
+    document.getElementById("retryWrongBtn").addEventListener("click", () => {
+      questions.forEach(q => {
+        if (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.answer) {
+          delete userAnswers[q.id];
+        }
+      });
+      saveState();
+      currentFilter = "unanswered";
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === "unanswered");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
